@@ -1,0 +1,116 @@
+---
+// Signature component: programmes as rows on one shared scale of months (0 to 5).
+import FutureLink from "./FutureLink.astro";
+import { type Program, pct } from "../data/academy";
+
+interface Props { programs: Program[]; audience?: boolean; tone: "deep" | "paper"; label: string; }
+const { programs, audience = false, tone, label } = Astro.props;
+const ticks = [1, 2, 3, 4, 5];
+---
+<div class:list={["pscale", `pscale--${tone}`, { "pscale--aud": audience }]} data-grow data-rec="U-R005">
+  <div class="pscale__head small" aria-hidden="true">
+    <span class="pscale__h-name">Програма</span>
+    {audience && <span class="pscale__h-aud">Для кого</span>}
+    <span class="pscale__h-dur">
+      {ticks.map((t) => <span class="pscale__tick" style={`--at:${t * 20}%`}>{t}</span>)}
+      <span class="pscale__unit">міс.</span>
+    </span>
+    <span class="pscale__h-freq">Частота</span>
+  </div>
+  <ol class="pscale__list" role="list" aria-label={label}>
+    {programs.map((p, i) => (
+      <li class="prow">
+        <h3 class="prow__name">{p.name}</h3>
+        {audience && <p class="prow__aud small">{p.audience}</p>}
+        <p class="prow__dur">
+          <span class="prow__track" aria-hidden="true"><span class="prow__bar" style={`--w:${pct(p.weeks)};--i:${i}`}></span></span>
+          <span class="prow__len">{p.duration}</span>
+        </p>
+        <p class="prow__freq small">{p.frequency ?? <span class="prow__tbc">уточнюється</span>}</p>
+        {p.note && <p class="prow__note small">{p.note}</p>}
+        <FutureLink note="Сторінка програми — у розробці" class="prow__more"><span class="visually-hidden">Сторінка програми {p.name}</span></FutureLink>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .pscale { --c-line: var(--color-beet); --c-fill: var(--color-well); --c-rule: var(--color-rule); --c-strong: var(--color-ink); }
+  .pscale--deep { --c-line: var(--color-beet-light); --c-fill: var(--color-beet); --c-rule: var(--color-rule-on-deep); --c-strong: var(--color-on-beet); }
+
+  .pscale__head, .prow {
+    display: grid; column-gap: var(--gap-columns); align-items: center;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 2fr);
+    grid-template-areas: "name dur freq";
+  }
+  .pscale--aud .pscale__head, .pscale--aud .prow {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 2fr) minmax(0, 4fr) minmax(0, 2fr);
+    grid-template-areas: "name aud dur freq";
+  }
+  .pscale__head { padding-bottom: var(--space-sm); border-bottom: 1px solid var(--c-strong); }
+  .pscale__h-name { grid-area: name; }
+  .pscale__h-aud { grid-area: aud; }
+  .pscale__h-freq { grid-area: freq; }
+  .pscale__h-dur { grid-area: dur; position: relative; height: 1.45em; margin-right: 6.25rem; }
+  .pscale__tick { position: absolute; left: var(--at); transform: translateX(-50%); white-space: nowrap; }
+  .pscale__unit { position: absolute; left: calc(100% + var(--space-sm)); white-space: nowrap; }
+
+  .prow {
+    position: relative; isolation: isolate;
+    min-height: var(--row-min); padding-block: var(--space-md);
+    border-bottom: 1px solid var(--c-rule);
+  }
+  .prow::before {
+    content: ""; position: absolute; inset: 0 calc(-1 * var(--space-sm)); z-index: -1;
+    background: var(--c-fill); clip-path: inset(0 100% 0 0);
+    transition: clip-path 240ms var(--ease-out);
+  }
+  @media (hover: hover) { .prow:hover::before { clip-path: inset(0 0 0 0); } }
+  .prow:active::before, .prow:focus-within::before { clip-path: inset(0 0 0 0); }
+  .prow:focus-within { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+  .prow__name { grid-area: name; font-size: var(--text-title); }
+  .prow__aud { grid-area: aud; }
+  .prow__freq { grid-area: freq; }
+  .prow__tbc { font-style: normal; text-decoration: underline dotted; text-underline-offset: 0.25em; }
+  .prow__note { grid-area: note; display: none; }
+  .prow__dur { grid-area: dur; display: flex; align-items: center; gap: var(--space-sm); }
+  .prow__track { position: relative; flex: 1; height: var(--bar-h); }
+  .prow__track::after { content: ""; position: absolute; inset: 50% 0 auto 0; height: 1px; background: var(--c-rule); }
+  .prow__bar { position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--c-line); transform-origin: left center; z-index: 1; }
+  .prow__len { flex: 0 0 5.5rem; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .pscale--aud .prow:has(.prow__note) { grid-template-areas: "name aud dur freq" "note aud dur freq"; }
+  .pscale--aud .prow__note { display: block; margin-top: var(--space-2xs); }
+
+  /* The row is one target: the FutureLink stretches over it; its note shows at the row's right. */
+  .prow :global(.prow__more) { position: static; min-height: 0; }
+  .prow :global(.prow__more)::after { content: ""; position: absolute; inset: 0; z-index: 2; cursor: default; }
+  .prow :global(.prow__more:focus-visible) { outline: none; }
+  .prow :global(.prow__more .future-link__note) { left: auto; right: 0; top: 50%; bottom: auto; z-index: 3; transform: translateY(-50%) translateY(4px); }
+  .prow :global(.prow__more:hover .future-link__note),
+  .prow :global(.prow__more:focus-visible .future-link__note) { transform: translateY(-50%); }
+
+  /* Line growth when the scale enters the viewport. */
+  :global(.js) .pscale:not(.is-visible) .prow__bar { transform: scaleX(0); }
+  .pscale.is-visible .prow__bar { transition: transform var(--dur-grow) var(--ease-out); transition-delay: calc(var(--i) * 40ms); }
+
+  @media (max-width: 60rem) {
+    .pscale__head { display: none; }
+    .prow, .pscale--aud .prow, .pscale--aud .prow:has(.prow__note) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "name name" "aud aud" "note note" "track track" "len freq";
+      row-gap: var(--space-2xs);
+    }
+    .prow__dur { display: contents; }
+    .prow__track { grid-area: track; margin-block: var(--space-sm) var(--space-2xs); }
+    .prow__len { grid-area: len; }
+    .prow__freq { justify-self: end; text-align: right; }
+    .pscale--aud .prow__note { margin-top: 0; }
+    .pscale.is-visible .prow__bar { transition-delay: 0ms; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .prow::before { transition: none; }
+    :global(.js) .pscale:not(.is-visible) .prow__bar { transform: none; }
+  }
+</style>

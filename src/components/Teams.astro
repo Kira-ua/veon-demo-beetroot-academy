@@ -1,0 +1,59 @@
+---
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import { workshops, contacts } from "../data/academy";
+const days = [1, 2, 3, 4, 5];
+---
+<Section id="teams" class="section teams surface-paper">
+  <div class="container teams__grid">
+    <div class="teams__head">
+      <h2>Навчання для команд</h2>
+      <p class="lead">Чотири онлайн-воркшопи від двох днів: ШІ, Green Coding і Agile.</p>
+    </div>
+    <div class="teams__body">
+      <ol class="ws" role="list" aria-label="Воркшопи для команд">
+        {workshops.map((w) => (
+          <li class="ws__row">
+            <h3 class="ws__name">{w.name}</h3>
+            <span class="ws__days" aria-hidden="true">
+              {days.map((d) => <span class:list={["ws__day", { "is-on": d <= w.days }]}></span>)}
+            </span>
+            <p class="ws__format">{w.format}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="teams__actions">
+        <a class="btn btn--primary" href={contacts.emailHref} data-rec="U-R003"><Icon name="mail" />Написати запит для команди</a>
+        <a class="tlink teams__phone" href={contacts.phoneHref}>{contacts.phone}</a>
+      </div>
+    </div>
+    <Photo class="teams__photo" name="team" widths={[872, 560]} ratio={872 / 620}
+      alt="Команда працює разом за ноутбуками"
+      sizes="(min-width: 60rem) 30vw, 100vw" />
+  </div>
+</Section>
+
+<style>
+  .teams__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); }
+  .teams__head { grid-column: 1 / span 7; display: grid; gap: var(--space-md); }
+  .teams__body { grid-column: 1 / span 7; }
+  .teams__grid :global(.teams__photo) { grid-column: 9 / -1; grid-row: 2; align-self: start; }
+  .ws { border-top: 1px solid var(--color-ink); }
+  .ws__row { display: grid; grid-template-columns: minmax(0, 1fr) auto 8.5rem; align-items: center; column-gap: var(--space-lg); min-height: var(--row-min); padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); }
+  .ws__name { font-size: var(--text-title); }
+  .ws__days { display: flex; gap: var(--space-2xs); }
+  .ws__day { width: 1.75rem; height: var(--space-md); border: 1px solid var(--color-beet); border-radius: 2px; }
+  .ws__day.is-on { background: var(--color-beet); }
+  .ws__format { font-size: var(--text-sm); white-space: nowrap; }
+  .teams__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-xl); margin-top: var(--space-xl); }
+  .teams__phone { display: inline-flex; align-items: center; min-height: 2.75rem; white-space: nowrap; }
+  @media (max-width: 60rem) {
+    .teams__head, .teams__body, .teams__grid :global(.teams__photo) { grid-column: 1 / -1; grid-row: auto; }
+    .teams__grid :global(.teams__photo) { max-width: 28rem; }
+    .ws__row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name name" "days format"; row-gap: var(--space-xs); }
+    .ws__name { grid-area: name; }
+    .ws__days { grid-area: days; }
+    .ws__format { grid-area: format; }
+  }
+</style>

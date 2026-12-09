@@ -1,0 +1,137 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts } from "../data/academy";
+
+const links = [
+  { href: "#defence-tech", label: "Defence Tech" },
+  { href: "#career-it", label: "Кар'єра в IT" },
+  { href: "#teams", label: "Для команд" },
+  { href: "#mission", label: "Про академію" },
+  { href: "#contacts", label: "Контакти" },
+];
+---
+<header class="site-header" data-header>
+  <div class="container header-row">
+    <a class="header-logo" href="#top" aria-label="Beetroot Academy, на початок сторінки"><Logo /></a>
+
+    <nav class="header-nav" aria-label="Розділи сторінки" data-rec="U-R004">
+      <ul role="list">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header-lang small" data-rec="U-R004">
+      <span class="header-lang__current" aria-current="true" lang="uk">UA</span>
+      <span aria-hidden="true">/</span>
+      <FutureLink note="Розділ у розробці" class="header-lang__en"><span lang="en">EN</span></FutureLink>
+    </div>
+
+    <a class="btn btn--outline header-cta" href={contacts.telegram} data-rec="U-R003">Написати в Telegram</a>
+
+    <a class="header-icon" href={contacts.telegram} aria-label="Написати в Telegram" data-rec="U-R003"><Icon name="telegram" size={22} /></a>
+    <button class="header-icon header-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+      <Icon name="menu" size={22} />
+      <span class="visually-hidden">Відкрити меню</span>
+    </button>
+  </div>
+
+  <div class="mobile-menu surface-deep" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Меню" hidden data-menu>
+    <div class="container mobile-menu__top">
+      <a class="header-logo" href="#top" aria-label="Beetroot Academy, на початок сторінки" data-menu-link><Logo /></a>
+      <button class="header-icon" type="button" data-menu-close>
+        <Icon name="close" size={22} />
+        <span class="visually-hidden">Закрити меню</span>
+      </button>
+    </div>
+    <nav class="container mobile-menu__nav" aria-label="Розділи сторінки">
+      <ul role="list">
+        {links.map((l) => <li><a href={l.href} data-menu-link>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="container mobile-menu__contacts">
+      <a class="btn btn--on-beet" href={contacts.telegram}><Icon name="telegram" />Написати в Telegram</a>
+      <a class="tlink num" href={contacts.phoneHref}>{contacts.phone}</a>
+      <a class="tlink" href={contacts.emailHref}>{contacts.email}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; inset: 0 0 auto 0; z-index: var(--z-nav);
+    color: var(--color-ink); --color-focus: var(--color-beet);
+  }
+  .site-header::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--color-paper); border-bottom: 1px solid var(--color-rule);
+    transition: opacity var(--dur-short) var(--ease-out);
+  }
+  /* With scripting the header starts transparent over the beet hero and turns to paper after it. */
+  :global(.js) .site-header:not(.is-solid) { color: var(--color-on-beet); --color-focus: var(--color-on-beet); }
+  :global(.js) .site-header:not(.is-solid)::before { opacity: 0; }
+
+  .header-row { display: flex; align-items: center; gap: var(--space-lg); min-height: var(--header-h); }
+  .header-logo { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: none; margin-inline-end: auto; }
+
+  .header-nav ul { display: flex; gap: var(--space-lg); }
+  .header-nav a {
+    display: inline-flex; align-items: center; min-height: 2.75rem;
+    color: inherit; font-size: var(--text-md); white-space: nowrap;
+    text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.35em;
+  }
+  @media (hover: hover) { .header-nav a:hover { text-decoration-color: currentColor; } }
+
+  .header-lang { display: flex; align-items: center; gap: var(--space-2xs); white-space: nowrap; }
+  .header-lang__current { font-weight: 600; }
+  .header-lang :global(.future-link) { min-height: 2.75rem; padding-inline: var(--space-2xs); }
+  .header-lang :global(.future-link__note) { left: auto; right: 0; transform: translate(0, -4px); }
+  .header-lang :global(.future-link:hover .future-link__note),
+  .header-lang :global(.future-link:focus-visible .future-link__note) { transform: translate(0, 0); }
+
+  .site-header.is-solid .header-cta:hover { background: var(--color-beet); color: var(--color-on-beet); border-color: var(--color-beet); }
+  .site-header .header-cta { min-height: 2.75rem; transition: opacity var(--dur-short) var(--ease-out), visibility var(--dur-short); }
+  /* Over the hero the hero's own CTA is the one action on screen; the header button appears after it. */
+  :global(.js) .site-header:not(.is-solid) .header-cta { opacity: 0; visibility: hidden; }
+
+  .header-icon {
+    display: none; align-items: center; justify-content: center;
+    width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: var(--radius);
+    background: transparent; color: inherit; cursor: pointer;
+  }
+
+  @media (max-width: 74.99rem) {
+    .header-nav, .header-lang, .header-cta { display: none; }
+    .header-icon { display: inline-flex; }
+    .header-row { gap: var(--space-xs); }
+  }
+  /* Without scripting the menu button cannot open anything: keep only the Telegram icon. */
+  :global(html:not(.js)) .header-menu-btn { display: none; }
+
+  .mobile-menu {
+    position: fixed; inset: 0; z-index: var(--z-modal);
+    display: flex; flex-direction: column; gap: var(--space-xl);
+    overflow-y: auto; padding-bottom: var(--space-xl);
+    opacity: 0; transform: translateY(-8px);
+    transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+  }
+  .mobile-menu[hidden] { display: none; }
+  .mobile-menu.is-open { opacity: 1; transform: none; }
+  .mobile-menu__top { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); }
+  .mobile-menu__top .header-icon { display: inline-flex; }
+  .mobile-menu__nav ul { display: grid; }
+  .mobile-menu__nav a {
+    display: flex; align-items: center; min-height: 3.5rem;
+    border-bottom: 1px solid var(--color-rule-on-deep);
+    font-family: var(--font-display); font-weight: 600; font-size: var(--text-route);
+    color: inherit; text-decoration: none;
+  }
+  .mobile-menu__contacts { display: grid; gap: var(--space-md); justify-items: start; }
+  .mobile-menu__contacts .btn { width: 100%; }
+  .mobile-menu__contacts .tlink { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--text-lead); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header::before, .mobile-menu { transition: none; }
+  }
+</style>

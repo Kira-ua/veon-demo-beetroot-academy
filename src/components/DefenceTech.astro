@@ -1,0 +1,41 @@
+---
+import Section from "./Section.astro";
+import ProgramScale from "./ProgramScale.astro";
+import Photo from "./Photo.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { defencePrograms, contacts } from "../data/academy";
+---
+<Section id="defence-tech" rec="U-R007" class="section dt surface-deep">
+  <div class="container dt__wrap">
+    <div class="dt__top">
+      <div class="dt__head">
+        <h2>Defence Tech і dual use</h2>
+        <p class="lead">Шість онлайн-програм від 1,5 до 5 місяців: для інженерів і для фахівців без технічного бекграунду.</p>
+        <div class="dt__actions">
+          <a class="btn btn--on-beet" href={contacts.telegram} data-rec="U-R003"><Icon name="telegram" />Обговорити програму</a>
+          <FutureLink note="Розділ у розробці">Усе про Defence Tech освіту</FutureLink>
+        </div>
+      </div>
+      <Photo class="dt__photo" name="defence-bench" widths={[1536, 1024, 640]} ratio={1.5}
+        alt="Студент Beetroot Academy за ноутбуком серед мультиметра, макетної плати й інструментів"
+        sizes="(min-width: 60rem) 44vw, 100vw" />
+    </div>
+    <ProgramScale programs={defencePrograms} audience tone="deep" label="Програми Defence Tech і dual use" />
+  </div>
+</Section>
+
+<style>
+  .dt__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); align-items: center; margin-bottom: var(--space-3xl); }
+  .dt__head { grid-column: 1 / span 6; display: grid; gap: var(--space-lg); }
+  .dt__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-xl); margin-top: var(--space-xs); }
+  .dt__top :global(.dt__photo) { grid-column: 8 / -1; }
+  @media (max-width: 60rem) {
+    /* Programmes come before the photo on phones (U-R008). */
+    .dt__wrap { display: flex; flex-direction: column; gap: var(--space-2xl); }
+    .dt__top { display: contents; }
+    .dt__head { order: 1; }
+    .dt__wrap :global(.pscale) { order: 2; }
+    .dt__top :global(.dt__photo) { order: 3; }
+  }
+</style>

@@ -1,0 +1,123 @@
+---
+import Icon from "./Icon.astro";
+import { contacts, routes, pct } from "../data/academy";
+const ticks = [0, 1, 2, 3, 4, 5];
+---
+<section id="hero" class="hero surface-beet" data-rec="U-R001,U-R002,U-R012,G-R009,MT-R008,SM-R015">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <h1 data-rec="SEO-R001,SEO-R004">Tech освіта для стійкої України</h1>
+      <p class="lead hero__lead" data-rec="SEO-R001">Онлайн-навчання Defence Tech, старт кар'єри в IT і воркшопи для команд.</p>
+    </div>
+
+    <div class="hero__actions" data-rec="U-R003">
+      <a class="btn btn--on-beet hero__cta" href={contacts.telegram}><Icon name="telegram" />Написати в Telegram</a>
+      <a class="tlink hero__phone" href={contacts.phoneHref}><Icon name="phone" size={18} />{contacts.phone}</a>
+    </div>
+
+    <div class="board" aria-labelledby="board-title">
+      <h2 class="visually-hidden" id="board-title">Три маршрути навчання</h2>
+      <div class="board__scale" aria-hidden="true">
+        <span class="board__scale-label">тривалість</span>
+        <span class="board__ticks">
+          {ticks.map((t) => <span class="board__tick" style={`--at:${t * 20}%`}>{t === 0 ? "0" : `${t} міс.`}</span>)}
+        </span>
+      </div>
+      <ol class="board__list" role="list" data-grow>
+        {routes.map((r, i) => (
+          <li>
+            <a class="route" href={`#${r.id}`} data-rec="U-R002">
+              <span class="route__name">{r.name}</span>
+              <span class="route__meta"><span class="num">{r.count}</span><span class="route__range num">{r.range}</span></span>
+              <span class="route__track" aria-hidden="true">
+                <span class="route__seg" style={`--from:${pct(r.from)};--len:${pct(r.to - r.from)};--i:${i}`}></span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: var(--header-h); }
+  .hero__inner {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns);
+    grid-template-rows: auto auto 1fr;
+    min-height: calc(min(100svh, 62rem) - var(--header-h)); padding-block: var(--space-xl);
+    row-gap: var(--space-xl);
+  }
+  .hero__copy { grid-column: 1 / span 10; display: grid; gap: var(--space-lg); align-self: start; }
+  .hero h1 { font-size: var(--text-hero); line-height: 0.96; max-width: 16ch; text-wrap: balance; }
+  .hero__lead { max-width: 60ch; }
+  .hero__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-xl); margin-top: calc(-1 * var(--space-md)); align-self: start; }
+  .hero__phone { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 2.75rem; font-size: var(--text-md); white-space: nowrap; }
+
+  .board { grid-column: 1 / -1; align-self: end; padding-top: var(--space-md); }
+  .board__scale, .route { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+  .board__scale { font-size: var(--text-sm); padding-bottom: var(--space-sm); }
+  .board__scale-label { grid-column: 6 / span 2; }
+  .board__ticks { grid-column: 8 / -1; position: relative; height: 1.25rem; }
+  .board__tick { position: absolute; left: var(--at); transform: translateX(-50%); white-space: nowrap; }
+  .board__tick:first-child { transform: none; }
+  .board__tick:last-child { left: auto; right: 0; transform: none; }
+
+  .board__list { border-top: 1px solid var(--color-on-beet); }
+  .board__list li { border-bottom: 1px solid var(--color-rule-on-beet); }
+  .route {
+    position: relative; isolation: isolate; align-items: center;
+    min-height: 4.75rem; padding-block: var(--space-sm);
+    color: inherit; text-decoration: none;
+    transition: color var(--dur-short) var(--ease-out);
+  }
+  .route::before {
+    content: ""; position: absolute; inset: 0 calc(-1 * var(--space-md)); z-index: -1;
+    background: var(--color-on-beet);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 240ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .route:hover { color: var(--color-beet); }
+    .route:hover::before { clip-path: inset(0 0 0 0); }
+  }
+  .route:focus-visible { color: var(--color-beet); outline-color: var(--color-on-beet); }
+  .route:focus-visible::before { clip-path: inset(0 0 0 0); transition: none; }
+  .route:active::before { clip-path: inset(0 0 0 0); }
+  .route:active { color: var(--color-beet); }
+
+  .route__name { grid-column: 1 / span 5; font-family: var(--font-display); font-weight: 600; font-size: var(--text-route); line-height: 1.15; letter-spacing: -0.01em; }
+  .route__meta { grid-column: 6 / span 2; display: grid; font-size: var(--text-sm); line-height: 1.45; }
+  .route__track {
+    grid-column: 8 / -1; position: relative; height: var(--bar-h);
+    border-left: 1px solid currentColor; border-right: 1px solid currentColor;
+  }
+  .route__track::after { content: ""; position: absolute; inset: 50% 0 auto 0; height: 1px; background: currentColor; opacity: 0.45; }
+  .route__seg {
+    position: absolute; top: 0; bottom: 0; left: var(--from); width: max(var(--len), 8px);
+    background: currentColor; transform-origin: left center;
+  }
+
+  /* Line growth on load (signature motion); text is already visible. */
+  :global(.js) .board__list:not(.is-visible) .route__seg { transform: scaleX(0); }
+  .board__list.is-visible .route__seg { transition: transform var(--dur-grow) var(--ease-out); transition-delay: calc(var(--i) * 40ms + 120ms); }
+
+  @media (max-width: 60rem) {
+    .hero__inner { min-height: 0; padding-block: var(--space-xl) var(--space-xl); row-gap: var(--space-lg); }
+    .hero__copy { grid-column: 1 / -1; gap: var(--space-md); }
+    .hero__actions { order: 3; margin-top: 0; }
+    .board { order: 2; }
+    .board__scale { display: none; }
+    .route { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--space-xs); min-height: 4rem; padding-block: var(--space-sm); }
+    .route__name { grid-column: 1; font-size: var(--text-title); }
+    .route__meta { grid-column: 2; text-align: right; }
+    .route__range { display: none; }
+    .route__track { grid-column: 1 / -1; height: 4px; }
+    .hero__cta { width: 100%; }
+    .hero__phone { margin-inline: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .route, .route::before { transition: none; }
+    :global(.js) .board__list:not(.is-visible) .route__seg { transform: none; }
+  }
+</style>

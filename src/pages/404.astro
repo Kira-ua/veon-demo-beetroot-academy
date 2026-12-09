@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+const home = import.meta.env.BASE_URL;
+---
+<Base lang="uk" title="Сторінку не знайдено | Beetroot Academy" description="Такої сторінки немає. Поверніться на головну Beetroot Academy.">
+  <section class="nf surface-beet">
+    <div class="container nf__inner">
+      <a class="nf__logo" href={home} aria-label="Beetroot Academy, головна"><Logo /></a>
+      <h1>Сторінку не знайдено</h1>
+      <p class="lead">Такої сторінки немає або вона ще в розробці.</p>
+      <a class="btn btn--on-beet" href={home}>На головну</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 100svh; display: grid; align-items: center; }
+  .nf__inner { display: grid; gap: var(--space-lg); justify-items: start; padding-block: var(--space-2xl); }
+  .nf__logo { color: inherit; display: inline-flex; min-height: 2.75rem; align-items: center; margin-bottom: var(--space-xl); }
+</style>

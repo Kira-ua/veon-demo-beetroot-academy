@@ -1,0 +1,41 @@
+---
+import Section from "./Section.astro";
+import ProgramScale from "./ProgramScale.astro";
+import Photo from "./Photo.astro";
+import FutureLink from "./FutureLink.astro";
+import { careerPrograms, contacts } from "../data/academy";
+---
+<Section id="career-it" rec="U-R007" class="section it surface-paper">
+  <div class="container it__grid">
+    <div class="it__aside">
+      <h2>Старт кар'єри в IT</h2>
+      <p class="lead">Вісім професій онлайн: від 5 тижнів до 5 місяців.</p>
+      <Photo class="it__photo" name="graduate" widths={[872, 560]} ratio={872 / 620}
+        alt="Випускниця Beetroot Academy з чашкою з логотипом академії"
+        sizes="(min-width: 60rem) 30vw, 100vw" />
+      <a class="btn btn--primary" href={contacts.telegram} data-rec="U-R003">Підібрати професію</a>
+    </div>
+    <div class="it__list">
+      <ProgramScale programs={careerPrograms} tone="paper" label="Програми для старту кар'єри в IT" />
+      <p class="it__more"><FutureLink note="Розділ у розробці">Усі програми з фільтром</FutureLink></p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .it__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: start; }
+  .it__aside { grid-column: 1 / span 4; display: grid; gap: var(--space-lg); justify-items: start; position: sticky; top: calc(var(--header-h) + var(--space-xl)); }
+  .it__aside :global(.it__photo) { width: 100%; }
+  .it__list { grid-column: 5 / -1; padding-top: var(--space-xs); }
+  .it__more { margin-top: var(--space-lg); }
+  @media (max-width: 60rem) {
+    /* Phones: heading, list, action, then the photo (U-R008). */
+    .it__grid { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-lg); }
+    .it__aside { display: contents; }
+    .it__aside h2 { order: 1; }
+    .it__aside .lead { order: 2; }
+    .it__list { order: 3; padding-top: var(--space-md); }
+    .it__aside .btn { order: 4; align-self: start; }
+    .it__aside :global(.it__photo) { order: 5; max-width: 28rem; margin-top: var(--space-xl); }
+  }
+</style>

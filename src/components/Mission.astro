@@ -1,0 +1,66 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+// B-F003, B-F005, B-F009, B-F014, company.business_lines
+const steps = [
+  { year: "2014", text: "Пілотний проєкт: вхід в IT для внутрішньо переміщених українців" },
+  { year: "2021", text: "Фіналіст UN Global Compact" },
+  { year: "2023", text: "Фіналіст UN Global Compact" },
+  { year: "2024", text: "Лауреат UN Global Compact і відзнака Ukraine Recovery Conference" },
+  { year: "2025", text: "Фіналіст UN Global Compact" },
+  { year: "2025–2027", text: "Upgrade UA: програма фонду з цифрових і ШІ-навичок, фінансує МЗС Швеції" },
+];
+---
+<Section id="mission" class="section mission surface-pale">
+  <div class="container">
+    <div class="mission__head">
+      <h2>Шлях академії з 2014 року</h2>
+      <p class="lead">Шведсько-українська онлайн-академія, освітній партнер екосистеми Beetroot.</p>
+    </div>
+    <ol class="tl" role="list" data-grow>
+      {steps.map((s, i) => (
+        <li class="tl__item" style={`--i:${i}`}>
+          <span class="tl__year">{s.year}</span>
+          <p class="tl__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="mission__foot">
+      <p>Через благодійний фонд академія дає стипендії для ветеранів.</p>
+      <p class="mission__links">
+        <FutureLink note="Розділ у розробці">Про академію</FutureLink>
+        <FutureLink note="Розділ у розробці">Благодійний фонд</FutureLink>
+      </p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .mission__head { display: grid; gap: var(--space-md); margin-bottom: var(--space-2xl); }
+  .tl { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: var(--gap-columns); padding-top: var(--space-lg); }
+  .tl::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--color-beet); transform-origin: left center; }
+  .tl__item { position: relative; display: grid; align-content: start; gap: var(--space-xs); }
+  .tl__item::before { content: ""; position: absolute; top: calc(-1 * var(--space-lg) - 6px); left: 0; width: 2px; height: 14px; background: var(--color-beet); }
+  .tl__year { font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); color: var(--color-beet); white-space: nowrap; }
+  .tl__text { font-size: var(--text-md); line-height: 1.45; }
+  .mission__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md) var(--space-xl); margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
+  .mission__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-xl); }
+
+  :global(.js) .tl:not(.is-visible)::before { transform: scaleX(0); }
+  :global(.js) .tl:not(.is-visible) .tl__item { opacity: 0; }
+  .tl.is-visible::before { transition: transform 900ms var(--ease-out); }
+  .tl.is-visible .tl__item { transition: opacity 400ms var(--ease-out); transition-delay: calc(var(--i) * 150ms + 150ms); }
+
+  @media (max-width: 60rem) {
+    .tl { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); padding-top: 0; padding-left: var(--space-xl); }
+    .tl::before { inset: 0 auto 0 5px; width: 2px; height: auto; transform-origin: center top; }
+    .tl__item::before { top: 8px; left: calc(-1 * var(--space-xl) + 6px); width: 14px; height: 2px; }
+    :global(.js) .tl:not(.is-visible)::before { transform: scaleY(0); }
+    .tl.is-visible::before { transition-duration: 600ms; }
+    .tl.is-visible .tl__item { transition-delay: calc(var(--i) * 80ms); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .tl:not(.is-visible)::before { transform: none; }
+    :global(.js) .tl:not(.is-visible) .tl__item { opacity: 1; }
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import Section from "./Section.astro";
+import { partners } from "../data/academy";
+// B-F006 (figures as stated by the academy), B-F008, B-F010. Shares are drawn on one 0–100% scale,
+// the same line language as the programme scales; only the academy's own figures are printed.
+const shares = [
+  { value: "80%", text: "навчання — практика", w: 80 },
+  { value: "61%", text: "випускників — жінки", w: 61 },
+  { value: "10 000+", text: "випускників працюють в IT", w: (10000 / 16000) * 100 },
+];
+---
+<Section id="proof" rec="U-R008" class="section proof surface-paper">
+  <div class="container">
+    <h2 class="proof__statement"><span class="proof__fig">16 000+</span> випускників з <span class="proof__fig">30+</span> країн</h2>
+
+    <div class="shares" data-grow data-rec="U-R008">
+      <p class="shares__axis small" aria-hidden="true"><span>0</span><span>100%</span></p>
+      <ul class="shares__list" role="list">
+        {shares.map((s, i) => (
+          <li class="share">
+            <p class="share__value">{s.value}</p>
+            <p class="share__text">{s.text}</p>
+            <span class="share__track" aria-hidden="true"><span class="share__bar" style={`--w:${s.w.toFixed(1)}%;--i:${i}`}></span></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="proof__more">
+      <p class="proof__people">400+ викладачів-практиків, 600+ партнерів і 5000+ стипендій.</p>
+      <div class="proof__col">
+        <h3 class="proof__caption">Визнання</h3>
+        <p>Сертифікати Almega і TrueOriginal, рейтинг 4.97 на CourseReport.</p>
+      </div>
+      <div class="proof__col" data-rec="U-R008">
+        <h3 class="proof__caption">Нам довіряють</h3>
+        <p>{partners.join(", ")}.</p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .proof { border-top: 1px solid var(--color-rule); }
+  .proof__statement { font-size: var(--text-display); line-height: 1; letter-spacing: -0.03em; max-width: 18ch; }
+  .proof__fig { font-variant-numeric: tabular-nums; }
+
+  .shares { margin-top: var(--space-3xl); }
+  .shares__axis { display: flex; justify-content: space-between; margin-left: calc(var(--share-label) + var(--gap-columns)); padding-bottom: var(--space-xs); }
+  .shares { --share-label: 24rem; }
+  .shares__list { border-top: 1px solid var(--color-ink); }
+  .share {
+    display: grid; grid-template-columns: 9rem calc(var(--share-label) - 9rem - var(--gap-columns)) minmax(0, 1fr);
+    column-gap: var(--gap-columns); align-items: center;
+    min-height: var(--row-min); padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule);
+  }
+  .share__value { font-family: var(--font-display); font-weight: 600; font-size: var(--text-route); line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .share__track { position: relative; height: var(--bar-h); border-right: 1px solid var(--color-ink); }
+  .share__track::after { content: ""; position: absolute; inset: 50% 0 auto 0; height: 1px; background: var(--color-rule); }
+  .share__bar { position: absolute; inset: 0 auto 0 0; width: var(--w); background: var(--color-beet); transform-origin: left center; z-index: 1; }
+  :global(.js) .shares:not(.is-visible) .share__bar { transform: scaleX(0); }
+  .shares.is-visible .share__bar { transition: transform var(--dur-grow) var(--ease-out); transition-delay: calc(var(--i) * 40ms); }
+
+  .proof__more { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); margin-top: var(--space-2xl); }
+  .proof__people { grid-column: 1 / span 4; font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); line-height: 1.25; }
+  .proof__col { grid-column: span 4; display: grid; align-content: start; gap: var(--space-2xs); }
+  .proof__col:last-child { grid-column: 9 / -1; }
+  .proof__caption { font-family: var(--font-body); font-weight: 600; font-size: var(--text-sm); line-height: 1.45; color: var(--color-muted); letter-spacing: 0; }
+
+  @media (max-width: 60rem) {
+    .shares { margin-top: var(--space-2xl); }
+    .shares__axis { margin-left: 0; }
+    .share { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "value text" "track track"; row-gap: var(--space-sm); }
+    .share__value { grid-area: value; }
+    .share__text { grid-area: text; }
+    .share__track { grid-area: track; }
+    .proof__people, .proof__col, .proof__col:last-child { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .shares:not(.is-visible) .share__bar { transform: none; }
+  }
+</style>

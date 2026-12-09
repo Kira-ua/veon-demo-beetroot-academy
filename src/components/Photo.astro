@@ -1,0 +1,18 @@
+---
+// Client photo (b/w), AVIF + WebP with srcset, served locally from /img.
+interface Props { name: string; widths: number[]; ratio: number; alt: string; sizes: string; class?: string; eager?: boolean; }
+const { name, widths, ratio, alt, sizes, class: cls, eager = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const set = (ext: string) => widths.map((w) => `${base}/img/${name}-${w}.${ext} ${w}w`).join(", ");
+const w = widths[0];
+const h = Math.round(w / ratio);
+---
+<picture class:list={["photo", cls]}>
+  <source type="image/avif" srcset={set("avif")} sizes={sizes} />
+  <source type="image/webp" srcset={set("webp")} sizes={sizes} />
+  <img src={`${base}/img/${name}-${widths[widths.length - 1]}.webp`} width={w} height={h} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" />
+</picture>
+<style>
+  .photo { display: block; }
+  .photo img { width: 100%; height: auto; border-radius: var(--radius-photo); background: var(--color-well); }
+</style>

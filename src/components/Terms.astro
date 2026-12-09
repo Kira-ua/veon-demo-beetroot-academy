@@ -1,0 +1,42 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/academy";
+// B-F011, B-F013, B-F014. No prices, no dates (B-I002, B-I003).
+const terms = [
+  { title: "Повністю онлайн", text: "Усі програми, воркшопи та вебінари онлайн. Випускники академії — з 30+ країн." },
+  { title: "Частинами з Mono і Приват", text: "Помісячні платежі та розтермінування від банків." },
+  { title: "Гранти фонду Beetroot Academy", text: "Частина навчання безкоштовна завдяки грантам і донорам, зокрема Upgrade UA за фінансування МЗС Швеції." },
+  { title: "Ціну називає консультант", text: "Вартість і найближчий старт вашої програми — у Telegram або телефоном." },
+];
+---
+<Section id="terms" class="section terms surface-paper">
+  <div class="container terms__grid">
+    <div class="terms__head">
+      <h2>Онлайн, частинами або за грантом</h2>
+      <a class="btn btn--primary" href={contacts.telegram} data-rec="U-R003"><Icon name="telegram" />Запитати консультанта</a>
+    </div>
+    <dl class="terms__list">
+      {terms.map((t) => (
+        <div class="terms__item">
+          <dt>{t.title}</dt>
+          <dd>{t.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</Section>
+
+<style>
+  .terms__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); }
+  .terms__head { grid-column: 1 / span 5; display: grid; gap: var(--space-xl); justify-items: start; align-content: start; }
+  .terms__list { grid-column: 7 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); }
+  .terms__item { display: grid; gap: var(--space-xs); padding-top: var(--space-md); border-top: 2px solid var(--color-beet); }
+  .terms__item dt { font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); line-height: 1.2; }
+  @media (max-width: 60rem) {
+    .terms__head, .terms__list { grid-column: 1 / -1; }
+  }
+  @media (max-width: 40rem) {
+    .terms__list { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

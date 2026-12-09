@@ -1,0 +1,86 @@
+---
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { contacts } from "../data/academy";
+---
+<Section id="contacts" rec="U-R003" class="section contacts surface-beet">
+  <div class="container contacts__grid">
+    <div class="contacts__main">
+      <h2>Поговорити з консультантом</h2>
+      <p class="lead">Допоможемо обрати програму і розповімо про вартість та найближчий старт.</p>
+      <ul class="channels" role="list">
+        <li>
+          <span class="channels__label small">Telegram-бот</span>
+          <a class="channels__link" href={contacts.telegram}><Icon name="telegram" size={28} />Написати в Telegram</a>
+        </li>
+        <li>
+          <span class="channels__label small">Телефон</span>
+          <a class="channels__link nowrap" href={contacts.phoneHref}><Icon name="phone" size={28} />{contacts.phone}</a>
+        </li>
+        <li>
+          <span class="channels__label small">E-mail, зокрема для запитів від команд</span>
+          <a class="channels__link" href={contacts.emailHref}><Icon name="mail" size={28} />{contacts.email}</a>
+        </li>
+      </ul>
+    </div>
+
+    <form class="cform" data-endpoint="" aria-labelledby="cform-title" novalidate onsubmit="return false">
+      <h3 id="cform-title" class="cform__title">Заявка на консультацію</h3>
+      <div class="field">
+        <label for="cf-name">Ім'я</label>
+        <input id="cf-name" name="name" type="text" autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="cf-contact">Телефон або нік у Telegram</label>
+        <input id="cf-contact" name="contact" type="text" autocomplete="tel" inputmode="text" />
+      </div>
+      <div class="field">
+        <label for="cf-topic">Що цікавить</label>
+        <select id="cf-topic" name="topic">
+          <option value="defence-tech">Defence Tech</option>
+          <option value="career-it">Кар'єра в IT</option>
+          <option value="teams">Для команд</option>
+          <option value="unknown">Ще не знаю</option>
+        </select>
+      </div>
+      <div class="check">
+        <input id="cf-consent" name="consent" type="checkbox" />
+        <label for="cf-consent">Погоджуюся на обробку персональних даних</label>
+      </div>
+      <button class="btn btn--on-beet cform__submit" type="submit" disabled aria-describedby="cform-note">Надіслати</button>
+      <p class="cform__note small" id="cform-note">Онлайн-заявка з'явиться в повній версії сайту. Поки що напишіть у <a class="tlink" href={contacts.telegram}>Telegram</a> або зателефонуйте: <a class="tlink nowrap" href={contacts.phoneHref}>{contacts.phone}</a>.</p>
+    </form>
+  </div>
+</Section>
+
+<style>
+  .contacts__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); align-items: start; }
+  .contacts__main { grid-column: 1 / span 7; display: grid; gap: var(--space-lg); }
+  .channels { margin-top: var(--space-lg); border-top: 1px solid var(--color-on-beet); }
+  .channels li { display: grid; gap: var(--space-2xs); padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule-on-beet); }
+  .channels__link {
+    display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 2.75rem; justify-self: start;
+    font-family: var(--font-display); font-weight: 600; font-size: var(--text-route); line-height: 1.15;
+    color: inherit; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+  @media (hover: hover) { .channels__link:hover { text-decoration-color: currentColor; } }
+
+  .cform { grid-column: 9 / -1; display: grid; gap: var(--space-md); padding-top: var(--space-xs); }
+  .cform__title { font-size: var(--text-title); }
+  .field { display: grid; gap: var(--space-xs); }
+  .field label, .check label { font-size: var(--text-sm); }
+  .field input, .field select {
+    min-height: var(--control-h); width: 100%; padding: 0 var(--space-md);
+    font: inherit; font-size: var(--text-md); color: var(--color-ink);
+    background: var(--color-on-beet); border: 1px solid var(--color-on-beet); border-radius: var(--radius);
+  }
+  .field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--color-on-beet); outline-offset: 2px; }
+  .check { display: flex; align-items: flex-start; gap: var(--space-sm); }
+  .check input { width: 1.25rem; height: 1.25rem; margin: 0.1rem 0 0; accent-color: var(--color-beet-deep); flex-shrink: 0; }
+  .cform__submit { justify-self: start; margin-top: var(--space-xs); }
+  .cform__note { max-width: 40ch; }
+  @media (max-width: 60rem) {
+    .contacts__main, .cform { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import Logo from "./Logo.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, socials } from "../data/academy";
+const year = new Date().getFullYear();
+const policies = ["Політика конфіденційності", "Публічна оферта", "Політика cookie", "Покупка частинами"];
+---
+<footer id="footer" class="footer surface-deep">
+  <div class="container">
+    <div class="footer__row">
+      <a class="footer__logo" href="#top" aria-label="Beetroot Academy, на початок сторінки"><Logo /></a>
+      <ul class="footer__channels" role="list">
+        <li><a class="tlink" href={contacts.telegram}>Telegram</a></li>
+        <li><a class="tlink nowrap" href={contacts.phoneHref}>{contacts.phone}</a></li>
+        <li><a class="tlink" href={contacts.emailHref}>{contacts.email}</a></li>
+      </ul>
+      <ul class="footer__social" role="list" aria-label="Соцмережі">
+        {socials.map((s) => <li><a class="tlink" href={s.href} rel="noopener" target="_blank">{s.name}<span class="visually-hidden"> (відкриється в новій вкладці)</span></a></li>)}
+      </ul>
+    </div>
+    <div class="footer__legal small">
+      <p>© {year} ТОВ «БІТРУТ АКАДЕМІЯ», код ЄДРПОУ 40468496</p>
+      <ul class="footer__policies" role="list">
+        {policies.map((p) => <li><FutureLink note="Розділ у розробці">{p}</FutureLink></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--space-2xl) var(--space-xl); }
+  .footer__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg) var(--space-2xl); padding-bottom: var(--space-xl); border-bottom: 1px solid var(--color-rule-on-deep); }
+  .footer__logo { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; margin-inline-end: auto; }
+  .footer__channels, .footer__social, .footer__policies { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
+  .footer__channels a, .footer__social a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm) var(--space-xl); padding-top: var(--space-lg); color: var(--color-beet-light); }
+  .footer__policies :global(.future-link__note) { top: auto; bottom: calc(100% + var(--space-xs)); }
+  @media (max-width: 60rem) {
+    .footer { padding-bottom: calc(var(--space-xl) + 5.5rem); }
+    .footer__row { align-items: flex-start; flex-direction: column; }
+  }
+</style>

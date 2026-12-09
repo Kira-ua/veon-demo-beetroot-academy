@@ -1,0 +1,26 @@
+---
+import Icon from "./Icon.astro";
+import { contacts } from "../data/academy";
+---
+<div class="mbar" data-mobile-bar data-rec="U-R003">
+  <a class="btn btn--primary" href={contacts.telegram}><Icon name="telegram" />Telegram</a>
+  <a class="btn mbar__call" href={contacts.phoneHref}><Icon name="phone" />Подзвонити</a>
+</div>
+
+<style>
+  .mbar { display: none; }
+  @media (max-width: 60rem) {
+    .mbar {
+      position: fixed; inset: auto 0 0 0; z-index: var(--z-sticky);
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs);
+      padding: var(--space-xs) var(--space) calc(var(--space-xs) + env(safe-area-inset-bottom));
+      background: var(--color-paper); border-top: 1px solid var(--color-rule);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    :global(.js) .mbar:not(.is-shown) { transform: translateY(110%); }
+    .mbar .btn { padding-inline: var(--space-sm); }
+    .mbar__call { border-color: var(--color-beet); color: var(--color-beet); background: transparent; }
+    .mbar__call:hover { background: var(--color-well); }
+  }
+  @media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }
+</style>
